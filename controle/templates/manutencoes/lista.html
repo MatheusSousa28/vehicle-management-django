@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto mt-10">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Manutenções</h1>
+
+        <a href="{% url 'cadastrar_manutencao' %}"
+            class="bg-purple-700 text-white px-4 py-2 rounded hover:bg-purple-800">
+            + Nova manutenção
+        </a>
+    </div>
+
+    <div class="bg-white rounded shadow overflow-hidden">
+        <table class="w-full text-left">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="p-3">Veículo</th>
+                    <th class="p-3">Data</th>
+                    <th class="p-3">Tipo</th>
+                    <th class="p-3">Custo</th>
+                    <th class="p-3 pl-18">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in manutencoes %}
+                <tr class="border-t">
+                    <td class="p-3">{{ m.veiculo }}</td>
+                    <td class="p-3">{{ m.data }}</td>
+                    <td class="p-3">{{ m.tipo }}</td>
+                    <td class="p-3">R$ {{ m.custo }}</td>
+                    <td class="p-3 flex gap-5">
+                        <a href="{% url 'editar_manutencao' m.id %}"
+                            class="text-blue-600 hover:underline">
+                            Editar
+                        </a>
+                        <a href="{% url 'excluir_manutencao' m.id %}"
+                            class="text-red-600 hover:underline">
+                            Excluir
+                        </a>
+                        <a href="{% url 'detalhe_manutencao' m.id %}"
+                        class="text-purple-700 hover:underline">
+                            Detalhes
+                        </a>
+
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="p-4 text-center text-gray-500">
+                        Nenhuma manutenção registrada.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

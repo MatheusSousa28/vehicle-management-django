@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <nav class="bg-purple-700">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <a href="#" class="text-white font-bold text-lg">
+                    Manutençao de veiculos
+                </a>
+
+                <div class="flex space-x-6 items-center">
+
+                    <a href="{% url 'home' %}"
+                    class="text-white hover:text-purple-200 font-medium">
+                        Inicio
+                    </a>
+                    <a href="{% url 'lista_veiculos' %}"
+                    class="text-white hover:text-purple-200 font-medium">
+                        Meus veículos
+                    </a>
+                    <a href="{% url 'lista_manutencoes' %}"
+                    class="text-white hover:text-purple-200 font-medium">
+                        Manutenções
+                    </a>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button
+                            type="submit"
+                            class="bg-red-600 px-3 py-1 rounded hover:bg-red-700 transition">
+                            Sair
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Faça seu Cadastro</title>
+</head>
+<body>
+    <div class="flex justify-center items-center min-h-screen bg-gray-100">
+        <div class="bg-white p-6 rounded shadow-md w-full max-w-sm">
+
+            <h2 class="text-4xl font-bold mb-4 text-center">
+                Cadastre-se
+            </h2>
+
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+
+                <div>
+                    <label class="block text-md font-medium">Usuário</label>
+                    {{ form.username }}
+                    <p class="text-xs text-gray-500">
+                        Use apenas letras, números e @/./+/-/_
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-md font-medium">Senha</label>
+                    {{ form.password1 }}
+                    <p class="text-xs text-gray-500">
+                        A senha deve conter pelo menos 8 caracteres
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-md font-medium">Confirmar senha</label>
+                    {{ form.password2 }}
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full bg-purple-700 text-white py-2 rounded hover:bg-purple-800 transition">
+                    Cadastrar
+                </button>
+            </form>
+
+            <p class="text-sm text-center mt-4">
+                Já tem conta?
+                <a href="/accounts/login/" class="text-purple-700 font-semibold hover:underline">
+                    Entrar
+                </a>
+            </p>
+
+        </div>
+    </div>
+</body>
+</html>
+

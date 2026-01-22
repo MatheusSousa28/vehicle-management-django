@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 mt-10">
+
+    <!-- Título -->
+    <h1 class="text-3xl font-bold mb-2">
+        Bem-vindo, {{ user.username }}
+    </h1>
+
+    <p class="text-gray-600 mb-8">
+        Controle seus veículos e manutenções de forma simples e organizada.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+
+        <div class="bg-white rounded-lg shadow p-6">
+            <p class="text-sm text-gray-500 mb-1">
+                🚗 Veículos cadastrados
+            </p>
+            <p class="text-3xl font-bold text-purple-700">
+                {{ total_veiculos }}
+            </p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6">
+            <p class="text-sm text-gray-500 mb-1">
+                🛠️ Manutenções registradas
+            </p>
+            <p class="text-3xl font-bold text-purple-700">
+                {{ total_manutencoes }}
+            </p>
+        </div>
+
+    </div>
+
+    <div class="mt-12 bg-purple-50 border border-purple-200 rounded-lg p-6 max-w-3xl mx-auto text-center">
+        <h2 class="text-lg font-semibold mb-2">
+            Ações rápidas
+        </h2>
+
+        <p class="text-gray-600 mb-6">
+            Utilize os atalhos abaixo para começar a usar o sistema.
+        </p>
+
+        <div class="flex justify-center flex-wrap gap-4">
+            <a href="{% url 'cadastrar_veiculo' %}" class="bg-purple-700 text-white px-6 py-2 rounded">
+                Cadastrar veículo
+            </a>
+
+
+            <a href="{% url 'cadastrar_manutencao' %}"
+                class="border border-purple-700 text-purple-700 px-6 py-2 rounded hover:bg-purple-100 transition">
+                Cadastrar manutenção
+            </a>
+        </div>
+    </div>
+
+    <div class="mt-12 max-w-3xl mx-auto bg-white rounded-lg shadow p-8 text-center mb-10">
+        <h2 class="text-2xl font-semibold mb-3">
+            Sistema de Controle de Manutenção de Veículos
+        </h2>
+
+        <p class="text-gray-600 mb-4">
+            Este sistema foi desenvolvido para facilitar o gerenciamento de veículos
+            e o registro de manutenções realizadas, permitindo um acompanhamento
+            simples e eficiente.
+        </p>
+
+        <p class="text-gray-600">
+            Aqui você pode cadastrar seus veículos, registrar manutenções preventivas
+            ou corretivas e manter um histórico organizado para consultas futuras.
+        </p>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto mt-12">
+
+    <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-2xl font-bold mb-4">
+            Detalhes da Manutenção
+        </h2>
+
+        <div class="space-y-2 text-gray-700">
+            <p><strong>Veículo:</strong> {{ manutencao.veiculo }}</p>
+            <p><strong>Data:</strong> {{ manutencao.data }}</p>
+            <p><strong>Tipo:</strong> {{ manutencao.tipo }}</p>
+            <p><strong>Custo:</strong> R$ {{ manutencao.custo }}</p>
+        </div>
+
+        <div class="mt-4">
+            <strong>Descrição:</strong>
+            <p class="mt-2 bg-gray-100 p-3 rounded whitespace-pre-line">
+                {{ manutencao.descricao }}
+            </p>
+        </div>
+
+        <div class="mt-6 flex gap-4">
+            <a href="{% url 'editar_manutencao' manutencao.id %}"
+                class="text-blue-600 hover:underline">
+                Editar
+            </a>
+            <a href="{% url 'lista_manutencoes' %}"
+                class="text-gray-600 hover:underline">
+                Voltar
+            </a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

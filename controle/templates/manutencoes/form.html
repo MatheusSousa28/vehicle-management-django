@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex justify-center mt-12">
+    <div class="bg-white p-6 rounded shadow-md w-full max-w-md">
+
+        <h2 class="text-2xl font-bold mb-4 text-center">
+            {{ titulo }}
+        </h2>
+
+        {% if form.errors %}
+        <div class="mb-4 bg-red-100 border border-red-300 text-red-700 p-3 rounded">
+            <strong>Erros no formulário:</strong>
+            <ul class="mt-2 list-disc list-inside">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+
+            <div>
+                <label class="block text-sm font-medium">Veículo</label>
+                {{ form.veiculo }}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium">Data</label>
+                {{ form.data }}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium">Descrição</label>
+                {{ form.descricao }}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium">Custo</label>
+                {{ form.custo }}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium">Tipo</label>
+                {{ form.tipo }}
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-purple-700 text-white py-2 rounded hover:bg-purple-800 transition">
+                {{ botao }}
+            </button>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex justify-center mt-20">
+    <div class="bg-white p-6 rounded shadow-md w-full max-w-md text-center">
+
+        <h2 class="text-xl font-bold mb-4">
+            Excluir veículo
+        </h2>
+
+        <p class="mb-6">
+            Tem certeza que deseja excluir o veículo
+            <strong>{{ veiculo }}</strong>?
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button
+                class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                Sim, excluir
+            </button>
+
+            <a href="{% url 'lista_veiculos' %}"
+                class="ml-4 text-gray-600 hover:underline">
+                Cancelar
+            </a>
+        </form>
+
+    </div>
+</div>
+{% endblock %}
