@@ -19,7 +19,6 @@ Aplicação web completa em Django para controle pessoal de veículos e manuten�
 - [Segurança e Controle de Acesso](#segurança-e-controle-de-acesso)
 - [Notas de Desenvolvimento](#notas-de-desenvolvimento)
 - [Ideias de Roadmap](#ideias-de-roadmap)
-- [Licença](#licença)
 
 ---
 
@@ -252,8 +251,4 @@ As páginas protegidas usam exigência de login e querysets filtrados em formul�
 - Dashboards de custo por período e veículo.
 - Gestão de documentos do veículo.
 
----
-
-## Licença
-
-Defina a licença de sua preferência (por exemplo, MIT) e adicione um arquivo `LICENSE`.
+[Leia isso em Inglês](README.md)

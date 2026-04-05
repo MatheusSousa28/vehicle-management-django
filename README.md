@@ -19,7 +19,6 @@ A complete Django web application for personal vehicle and maintenance tracking,
 - [Security and Access Control](#security-and-access-control)
 - [Development Notes](#development-notes)
 - [Roadmap Ideas](#roadmap-ideas)
-- [License](#license)
 
 ---
 
@@ -252,8 +251,4 @@ Protected pages use login requirements and filtered querysets in forms/views.
 - Cost dashboards by period and vehicle.
 - Vehicle document management.
 
----
-
-## License
-
-Define your preferred license (for example, MIT) and add a `LICENSE` file.
+[Read this in Brazilian Portuguese](README.pt-BR.md)
